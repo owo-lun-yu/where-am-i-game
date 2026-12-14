@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183b35">
+<title>WHERE AM I？旅遊照片猜猜看</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">W?</span><span>WHERE AM I？<small>TRAVEL PHOTO CHALLENGE</small></span></a>
+  <nav><button class="nav-btn active" data-view="explore">探索照片</button><button class="nav-btn" data-view="upload">上傳照片</button><button class="nav-btn" data-view="profile">我的旅程</button></nav>
+  <div class="user"><span class="online-dot"></span><span id="user-name">訪客</span><button id="change-name" class="ghost small">暱稱</button></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy"><span class="kicker">A WORLD OF STORIES IN EVERY PHOTO</span><h1>這張照片，<br><em>你猜是哪裡？</em></h1><p>用一張照片分享你的旅行，讓世界各地的人來猜猜看。</p>
+      <div class="hero-actions"><button class="btn light" data-go="explore">開始探索　↗</button><button class="btn outline-light" data-go="upload">分享我的照片</button></div>
+    </div>
+    <div class="hero-stamp"><div class="stamp-ring">TRAVEL<br>· GUESS ·<br>DISCOVER</div><span>✦</span></div>
+  </section>
+  <section class="stats">
+    <div><b id="stat-posts">—</b><span>旅遊照片</span></div><div><b id="stat-players">—</b><span>旅行玩家</span></div><div><b id="stat-guesses">—</b><span>累積猜測</span></div>
+  </section>
+
+  <section id="view-explore" class="view">
+    <div class="section-title"><div><span class="kicker">DISCOVER THE WORLD</span><h2>探索旅人照片</h2><p>看看別人去了哪裡，猜猜照片背後的故事。</p></div><div class="filters"><select id="sort-feed"><option value="new">最新上傳</option><option value="popular">最多人猜</option></select><button id="reload-feed" class="ghost">↻ 更新</button></div></div>
+    <div id="feed" class="feed-grid"><div class="loading">正在尋找世界各地的照片…</div></div>
+  </section>
+
+  <section id="view-upload" class="view hidden">
+    <div class="section-title"><div><span class="kicker">SHARE YOUR JOURNEY</span><h2>分享你的旅遊照片</h2><p>上傳照片並填寫正確地點，答案會先對其他玩家保密。</p></div></div>
+    <div class="upload-layout">
+      <form id="upload-form" class="panel upload-form">
+        <label class="field-label">選擇一張旅遊照片 <span>必填</span></label>
+        <label class="dropzone" for="photo-file"><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" required><span class="upload-icon">＋</span><strong>點擊選擇照片</strong><small>支援 JPG、PNG、WEBP，最大 8MB</small><img id="photo-preview" class="preview hidden" alt="照片預覽"></label>
+        <div class="form-grid"><label>國家／地區 <span>必填</span><input id="country" maxlength="60" placeholder="例如：日本" required></label><label>城市 <span>必填</span><input id="city" maxlength="80" placeholder="例如：京都" required></label></div>
+        <label>景點或詳細地點 <span>必填</span><input id="place" maxlength="120" placeholder="例如：伏見稻荷大社" required></label>
+        <label>照片故事 <small>選填</small><textarea id="caption" maxlength="240" rows="3" placeholder="分享這趟旅行的小故事，先不要在文字中透露答案喔！"></textarea></label>
+        <button id="publish" class="btn primary full" type="submit">發布照片，讓大家來猜 →</button>
+        <p class="form-note">發布後，其他玩家看不到你的正確地點；答對後才會揭曉。請只上傳自己有權分享的照片。</p>
+      </form>
+      <aside class="panel tips"><span class="kicker">PHOTO TIPS</span><h3>怎樣的照片最有趣？</h3><div class="tip"><b>01</b><div><strong>保留一點線索</strong><p>建築、街道、自然景觀都很適合。</p></div></div><div class="tip"><b>02</b><div><strong>不要直接暴雷</strong><p>避免照片文字或故事直接寫出景點名稱。</p></div></div><div class="tip"><b>03</b><div><strong>分享你的視角</strong><p>越有特色的照片，越能引起大家好奇。</p></div></div></aside>
+    </div>
+  </section>
+
+  <section id="view-profile" class="view hidden">
+    <div class="section-title"><div><span class="kicker">YOUR TRAVEL LOG</span><h2>我的旅程</h2><p>回顧你分享的照片，以及你猜過的旅遊地點。</p></div></div>
+    <div class="profile-summary panel"><div><span class="kicker">YOUR SCORE</span><b id="my-points">0</b><small>累積積分</small></div><div><b id="my-posts">0</b><small>分享照片</small></div><div><b id="my-correct">0</b><small>猜對次數</small></div></div>
+    <h3 class="subheading">我分享的照片</h3><div id="my-posts-grid" class="feed-grid"><div class="loading">載入中…</div></div>
+    <h3 class="subheading">我的猜測紀錄</h3><div id="my-guesses" class="panel empty">目前還沒有猜測紀錄。</div>
+  </section>
+  <footer>WHERE AM I？ · Share a view. Guess a place. Discover the world.</footer>
+</main>
+
+<dialog id="nickname-dialog"><form method="dialog" class="dialog-box"><button class="close" value="cancel">×</button><span class="kicker">PLAYER PROFILE</span><h2>設定你的暱稱</h2><label>暱稱<input id="nickname-input" maxlength="16" placeholder="最多 16 個字"></label><button id="save-nickname" class="btn primary full" value="save">儲存暱稱</button></form></dialog>
+<dialog id="guess-dialog"><div class="dialog-box"><button id="close-guess" class="close">×</button><span class="kicker">WHERE IS THIS?</span><h2>你猜這是哪裡？</h2><div id="guess-photo" class="guess-photo"></div><p id="guess-caption" class="caption"></p><form id="guess-form"><label>你猜的國家／城市／景點<input id="guess-input" maxlength="180" placeholder="例如：日本京都伏見稻荷大社" required></label><button id="send-guess" class="btn primary full">送出答案</button></form><div id="guess-result" class="guess-result hidden"></div></div></dialog>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
